@@ -1,4 +1,3 @@
-# Benchmark
 This is a wiki for benchmarking BlingFire.
 
 ## Benchmark result
@@ -22,3 +21,21 @@ Performed on **December 2018**.
 - Corpus: [English Gigawords](https://catalog.ldc.upenn.edu/LDC2011T07)
 - Enabled subtraction of warm-up time. First 10% of passages used as warm up, excluded from benchmarking calculation
 - Collect data based on 100 times repeat of each data.
+
+## Run benchmark
+### Getting data
+This script currently support 3 types of corpus.
+- [English Gigawords](https://catalog.ldc.upenn.edu/LDC2011T07). You can get a [sample](https://catalog.ldc.upenn.edu/desc/addenda/LDC2003T05.gz) and run with it.
+- [MS-MARCO](http://www.msmarco.org/)
+- Plain text. Any English text file that documents are splitted by "\n"
+
+### Run the script
+Go to the ** /scripts ** folder, you should see **benchmark.py**. Run it with desired parameters will give you the benchmark result.
+
+|Args|Comment|Example|
+|----|----|----|
+|-d| Specify the data set| `Python3 benchmark.py -d englishgigawords.txt`|
+|-n|Number of passages |`Python3 benchmark.py -n 1000`|
+|-o|Output result. No output if this arg is not specified|`Python3 benchmark.py -o`|
+|-s|Sepcify the type of data set. By default is plain text. Options:<br> - marco <br> - plaintext <br> - englishgigawords|`Python benchmark.py -s englishgigawords`|
+|-w|Warm up until. Set the size of warm up set. Default is 100. Use this together with '-n'. Example '-n 1000 -w 100' then the reported result will be processing time of 900 passages|`Python benchmark.py -n 1100 -w 100`|
