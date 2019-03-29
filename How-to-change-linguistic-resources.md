@@ -60,7 +60,7 @@ deterministic one.
   --verbose - prints out debug information, if supported
 </pre>
 
-## Change the Linguistic Data Base files
+## Edit linguistic sources and compile them into automata
 
 
 
