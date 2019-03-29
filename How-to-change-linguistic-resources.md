@@ -1,6 +1,6 @@
-## Make the tools ready (one time only)
+## Make the tools ready (needed to be done one time only)
 
-### Build the library and tools (needed one time)
+### Build the library and tools
 
 * git clone Bling-Fire-Git-Path
 * cd BlingFire
