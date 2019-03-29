@@ -10,5 +10,6 @@
 `-rwxrwxrwx 1 sergeio sergeio 425666 Mar 29 18:58 Makefile`
 
 * make all
+`This will take a few minutes`
 
 ## 
