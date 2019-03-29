@@ -100,6 +100,9 @@ If you see "ERROR: XYZ" message on the screen, then find the one that appeared f
 ## How to verify the compiled file is working correctly
 
 * For the tokenizer you can use fa_lex tool. See fa_lex --help for more details 
+
+`printf "Hi There! This is a simple test." | fa_lex --ldb=ldb/wbd.bin`
+
 * For the single token related transformation you can use test_ldb tool. See test_ldb --help for more details 
 * See tools.txt for details
 
