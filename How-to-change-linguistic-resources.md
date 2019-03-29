@@ -30,16 +30,16 @@ Usage: fa_nfa2dfa [OPTION] [< input.txt] [> output.txt]
 This program converts non-deterministic finite-state machine into
 deterministic one.
 
-  --in=<input-file>  - reads input from the <input-file>,
+  --in=<input-file>  - reads input from the input-file,
     if omited stdin is used
 
-  --out=<output-file> - writes output to the <output-file>,
+  --out=<output-file> - writes output to the output-file,
     if omited stdout is used
 
-  --out2=<output-file> - writes output to the <output-file>,
+  --out2=<output-file> - writes output to the output-file,
     if omited stdout is used
 
-  --pos-nfa=<input-file> - reads reversed position NFA from <input-file>,
+  --pos-nfa=<input-file> - reads reversed position NFA from input-file,
     needed for --fsm=pos-rs-nfa to store only ambiguous positions, if omited
     stores all positions
 
