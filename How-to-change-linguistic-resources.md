@@ -74,5 +74,25 @@ And now to recompile the wbd directory (word boundary disambiguation) or word-br
 
 `make -f Makefile.gnu lang=wbd all`
 
+You should see something like this one the screen:
+<pre>
+fa_build_conf \
+  --in=wbd/ldb.conf.small \
+  --out=wbd/tmp/ldb.mmap.small.txt
+fa_fsm2fsm_pack --type=mmap \
+  --in=wbd/tmp/ldb.mmap.small.txt \
+  --out=wbd/tmp/ldb.conf.small.dump \
+  --auto-test
+fa_build_lex --dict-root=. --full-unicode --in=wbd/wbd.lex.utf8 \
+  --tagset=wbd/wbd.tagset.txt --out-fsa=wbd/tmp/wbd.rules.fsa.txt \
+  --out-fsa-iwmap=wbd/tmp/wbd.rules.fsa.iwmap.txt \
+  --out-map=wbd/tmp/wbd.rules.map.txt
+Use of assignment to $[ is deprecated at fa_preproc_cfv88Api line 2.
+Use of assignment to $[ is deprecated at fa_preproc_JwiNeWCf line 2.
+Use of assignment to $[ is deprecated at fa_preproc_PrZnFPVC line 2.
+fa_fsm2fsm_pack --alg=triv --type=moore-dfa --remap-iws --use-iwia --in=wbd/tmp/wbd.rules.fsa.txt --iw-map=wbd/tmp/wbd.rules.fsa.iwmap.txt --out=wbd/tmp/wbd.fsa.small.dump
+fa_fsm2fsm_pack --alg=triv --type=mmap --in=wbd/tmp/wbd.rules.map.txt --out=wbd/tmp/wbd.mmap.small.dump --auto-test
+fa_merge_dumps --out=ldb/wbd.bin wbd/tmp/ldb.conf.small.dump wbd/tmp/wbd.fsa.small.dump wbd/tmp/wbd.mmap.small.dump
+</pre>
 
 
