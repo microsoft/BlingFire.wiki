@@ -97,3 +97,18 @@ This means that make is doing it job and remaking all the dependent targets.
 If you see "ERROR: XYZ" message on the screen, then find the one that appeared first and let try to understand which tool it came from, what was input to this tool and what were the command line parameters. Double check with --help that these parameters make sense. Let us know if you are stuck, we'll be happy to help.
 
 
+## How to verify the compiled file is working correctly
+
+* For the tokenizer you can use fa_lex tool. See fa_lex --help for more details 
+* For the single token related transformation you can use test_ldb tool. See test_ldb --help for more details 
+* See tools.txt for details
+
+
+## What is the structure of linguistic sources
+
+The Linguistic Data Base (LDB) files are simply containers of combined together address independent memory dumps of different structures such as: maps, multi maps, finite state automata, arrays.
+
+To avoid usage mistakes such as the dictionary was collected in case sensitive way and someone looks it up in case insensitive and similar which are difficult to find. The runtime options are also compiled into one of those maps (configuration map) and are a part of the final LDB file. The compiled configuration map is defines which functions the LDB has resources for and what parameters should be used for each function at runtime.
+
+
+
