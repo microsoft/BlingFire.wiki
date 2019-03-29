@@ -18,6 +18,48 @@
 Now you need to install the tools into the location known in PATH or to set the PATH to see the BlingFire directory with the tools. For the later one run this command from the BlingFire directory:
 * . ./scripts/set_env
 
+Let's make sure that the tools are actually in the PATH, type:
+
+`fa_nfa2dfa --help`
+
+You should see something like:
+
+`
+Usage: fa_nfa2dfa [OPTION] [< input.txt] [> output.txt]
+
+This program converts non-deterministic finite-state machine into
+deterministic one.
+
+  --in=<input-file>  - reads input from the <input-file>,
+    if omited stdin is used
+
+  --out=<output-file> - writes output to the <output-file>,
+    if omited stdout is used
+
+  --out2=<output-file> - writes output to the <output-file>,
+    if omited stdout is used
+
+  --pos-nfa=<input-file> - reads reversed position NFA from <input-file>,
+    needed for --fsm=pos-rs-nfa to store only ambiguous positions, if omited
+    stores all positions
+
+  --fsm=rs-nfa - makes convertion from Rabin-Scott NFA (is used by default)
+  --fsm=pos-rs-nfa - makes convertion from Rabin-Scott position NFA,
+    builds Moore Multi Dfa
+  --fsm=mealy-nfa - makes convertion from Mealy NFA into a cascade of
+    two Mealy Dfa (general case) or a single Mealy DFA (trivial case)
+
+  --spec-any=N - treats input weight N as a special any symbol,
+    if specified produces Dfa with the same symbol on arcs,
+    which must be interpreted as any other
+
+  --bi-machine - uses bi-machine for Mealy NFA determinization
+
+  --no-output - does not do any output
+
+  --verbose - prints out debug information, if supported
+`
+
 
 ## Change the Linguistic Data Base files
 
