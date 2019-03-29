@@ -99,7 +99,13 @@ If you see "ERROR: XYZ" message on the screen, then find the one that appeared f
 
 * For the tokenizer you can use fa_lex tool. See fa_lex --help for more details 
 
-`printf "Hi There! This is a simple test." | fa_lex --ldb=ldb/wbd.bin`
+`printf "Hi There! This is a simple test." | fa_lex --ldb=ldb/wbd.bin --tagset=wbd/wbd.tagset.txt`
+
+The output should be something like:
+
+<pre>
+Hi/WORD There/WORD !/WORD This/WORD is/WORD a/WORD simple/WORD test/WORD ./WORD
+</pre>
 
 * For the single token related transformation you can use test_ldb tool. See test_ldb --help for more details 
 * See tools.txt for details
