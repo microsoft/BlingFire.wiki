@@ -62,6 +62,13 @@ deterministic one.
 
 ## Edit linguistic sources and compile them into automata
 
+Let's change the working directory into the root for linguistic sources:
+
+`cd ldbsrc`
+
+Note: we will add separate documentation on different format of the linguistic resources, for the moment we will modify the tokenization logic only like this: 
+
+`touch wbd/wbd.lex.utf8`
 
 
 
