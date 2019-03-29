@@ -2,7 +2,7 @@
 
 ## Build the library and tools
 
-* git clone <BlingFire Git Path>
+* git clone <Bling Fire Git Path>
 * cd BlingFire
 * cmake .
 * ls -l Makefile
