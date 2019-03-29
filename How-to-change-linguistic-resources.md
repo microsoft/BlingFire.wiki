@@ -1,5 +1,3 @@
-# How to change linguistic resources
-
 ## Build the library and tools (needed one time)
 
 * git clone Bling-Fire-Git-Path
