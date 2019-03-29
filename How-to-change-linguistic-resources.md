@@ -70,7 +70,9 @@ Note: we will add separate documentation on different format of the linguistic r
 
 `touch wbd/wbd.lex.utf8`
 
+And now to recompile the wbd directory (word boundary disambiguation) or word-breaking or tokenization logic is defined in this directory. We need simply type:
 
+`make -f Makefile.gnu lang=wbd all`
 
 
 
