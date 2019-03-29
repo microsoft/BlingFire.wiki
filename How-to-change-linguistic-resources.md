@@ -4,12 +4,10 @@
 
 * git clone Bling-Fire-Git-Path
 * cd BlingFire
-* cmake .
-* ls -l Makefile
-
-`-rwxrwxrwx 1 sergeio sergeio 425666 Mar 29 18:58 Makefile`
-
-* make all
+* mkdir Release
+* cd Release
+* cmake -DCMAKE_BUILD_TYPE=Release ..
+* make
 
 `This will take a few minutes`
 
