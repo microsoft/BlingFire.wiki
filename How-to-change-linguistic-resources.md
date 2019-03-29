@@ -118,16 +118,16 @@ The Linguistic Data Base (LDB) files are simply containers of combined together 
 To avoid usage mistakes such as the dictionary was collected in case sensitive way and someone looks it up in case insensitive and similar which are difficult to find. The runtime options are also compiled into one of those maps (configuration map) and are a part of the final LDB file. The compiled configuration map is defines which functions the LDB has resources for and what parameters should be used for each function at runtime.
 
 <pre>
-<LDBSRC root>                     <-- main LDB root
-    Name_1                        <-- name of the project #1      
-        ldb.conf.small            <-- runtime configuration parameters for the project #1, required file
-        options.small             <-- LDB compilation options for the project #1, required file
+ldbsrc                            -- main LDB root
+    Name_1                        -- name of the project #1      
+        ldb.conf.small            -- runtime configuration parameters for the project #1, required file
+        options.small             -- LDB compilation options for the project #1, required file
         [other resources]
-    ​Name_2                        <-- name of the project #2       ...
-    ldb                           <-- a root for all the compiled binary files         
-​        name1.bin                 <-- compiled binary for the project #1
-        name2.bin                 <-- compiled binary for the project #2           ... 
-    ​Makefile.gnu                  <-- make file for compilation
+    ​Name_2                        -- name of the project #2       ...
+    ldb                           -- a root for all the compiled binary files         
+​        name1.bin                 -- compiled binary for the project #1
+        name2.bin                 -- compiled binary for the project #2           ... 
+    ​Makefile.gnu                  -- make file for compilation
 </pre>
 
 
