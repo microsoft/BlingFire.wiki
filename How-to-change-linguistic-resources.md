@@ -22,9 +22,9 @@ Let's make sure that the tools are actually in the PATH, type:
 
 `fa_nfa2dfa --help`
 
-You should see something like:
+All tools respond to --help, so you should see something like:
 
-`
+<pre>
 Usage: fa_nfa2dfa [OPTION] [< input.txt] [> output.txt]
 
 This program converts non-deterministic finite-state machine into
@@ -58,8 +58,7 @@ deterministic one.
   --no-output - does not do any output
 
   --verbose - prints out debug information, if supported
-`
-
+</pre>
 
 ## Change the Linguistic Data Base files
 
