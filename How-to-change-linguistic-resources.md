@@ -108,7 +108,7 @@ Hi/WORD There/WORD !/WORD This/WORD is/WORD a/WORD simple/WORD test/WORD ./WORD
 </pre>
 
 * For the single token related transformation you can use test_ldb tool. See test_ldb --help for more details 
-* See [tools.txt](/doc/tools.txt) for details
+* See [tools.txt](https://github.com/Microsoft/BlingFire/blob/master/doc/tools.txt) for details
 
 
 ## What is the structure of linguistic sources
