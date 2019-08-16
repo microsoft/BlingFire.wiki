@@ -215,7 +215,7 @@ Heung-Yeung "Harry" Shum (Chinese: 沈向洋; born in October 1966) is a compute
      0     0     0     0     0     0     0     0]
 </pre>
 
-For a large text file:
+For a text file:
 
 `cat test.txt | python test_bling.py -m ldb/bert_chinese.bin > test.bling.chinese.txt`
 
