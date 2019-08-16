@@ -199,6 +199,24 @@ _end
 
 You can run your model on a large text (should be in UTF-8 encoding) as follows:
 
+<pre>
+printf 'Heung-Yeung "Harry" Shum (Chinese: 沈向洋; born in October 1966) is a computer scientist of Chinese origin.' | python test_bling.py -m bert_chinese.bin
+Heung-Yeung "Harry" Shum (Chinese: 沈向洋; born in October 1966) is a computer scientist of Chinese origin.
+[ 9245  9112   118   167  8154  9112   107 12296   107 11167  8545   113
+ 10101   131  3755  1403  3817   132 11059  9256  8217  9548  9093   114
+  8310   143  8134 11300  8196 11776  8936  9527  8205 10101  8549 11421
+  8277   119     0     0     0     0     0     0     0     0     0     0
+     0     0     0     0     0     0     0     0     0     0     0     0
+     0     0     0     0     0     0     0     0     0     0     0     0
+     0     0     0     0     0     0     0     0     0     0     0     0
+     0     0     0     0     0     0     0     0     0     0     0     0
+     0     0     0     0     0     0     0     0     0     0     0     0
+     0     0     0     0     0     0     0     0     0     0     0     0
+     0     0     0     0     0     0     0     0]
+</pre>
+
+For a large text file:
+
 `cat test.txt | python test_bling.py -m ldb/bert_chinese.bin > test.bling.chinese.txt`
 
 You can compare the output to original BERT's tokenizer code as follows:
