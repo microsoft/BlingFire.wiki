@@ -96,6 +96,9 @@ Example:
 </pre>
 
 It is easy to use a script to generate a charmap you need. For BERT casefolded models we use this command line:
+
 `python gen_charmap.py > charmap.utf8`
+
+After a charmap.utf8 is created you need to make sure options.small and ldb.conf contain options for compilation and resource reference for charmap.utf8 as before (see bert_base_tok directory.)
 
 
