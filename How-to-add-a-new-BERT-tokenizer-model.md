@@ -227,8 +227,41 @@ Please make sure that test_bert.py uses correct vocab.txt file and drop_case set
 
 Then just diff them with your favorite diff program.
 
+# Performance on one thread
 
- 
+`
+ProcTime = Min({Times No Output}) - Min({Times No Process})
+ProcSpeed = DataSize / ProcTime
+`
+
+<pre>
+(venv) sergeio@Semi-Structure-Store-Sergei-VM:~/BlingFire/BlingFire/Release$ time -p cat test.txt | python test_bling.py -m bert_chinese.bin -s 1
+real 1.38
+user 2.66
+sys 0.99
+(venv) sergeio@Semi-Structure-Store-Sergei-VM:~/BlingFire/BlingFire/Release$ time -p cat test.txt | python test_bling.py -m bert_chinese.bin -s 1
+real 1.31
+user 2.42
+sys 0.85
+(venv) sergeio@Semi-Structure-Store-Sergei-VM:~/BlingFire/BlingFire/Release$ time -p cat test.txt | python test_bling.py -m bert_chinese.bin -s 1
+real 1.36
+user 2.46
+sys 0.82
+(venv) sergeio@Semi-Structure-Store-Sergei-VM:~/BlingFire/BlingFire/Release$ time -p cat test.txt | python test_bling.py -m bert_chinese.bin -s 1 -n 1
+real 0.19
+user 1.22
+sys 0.89
+(venv) sergeio@Semi-Structure-Store-Sergei-VM:~/BlingFire/BlingFire/Release$ time -p cat test.txt | python test_bling.py -m bert_chinese.bin -s 1 -n 1
+real 0.19
+user 1.22
+sys 0.84
+(venv) sergeio@Semi-Structure-Store-Sergei-VM:~/BlingFire/BlingFire/Release$ time -p cat test.txt | python test_bling.py -m bert_chinese.bin -s 1 -n 1
+real 0.19
+user 1.23
+sys 0.88
+(venv) sergeio@Semi-Structure-Store-Sergei-VM:~/BlingFire/BlingFire/Release$ ls -lh test.txt
+-rw-rw-r-- 1 sergeio sergeio 4.2M Jul 12 20:08 test.txt
+</pre>
 
 
 
