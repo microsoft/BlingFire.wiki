@@ -1,17 +1,19 @@
 We assume the Bling Fire tools are already compiled and the PATH is set. 
 
-# Create a new directory under ldbsrc
+# Initial steps
+
+1. Create a new directory under ldbsrc
 
 `
 cd ldbsrc
 mkdir bert_chinese
 `
 
-# Copy content of an existing model similar to yours into the new directory:
+2. Copy content of an existing model similar to yours into the new directory:
 
 `cp bert_base_tok/* bert_chinese`
 
-# Modify options.small to use new output name for your bin file:
+3. Modify options.small to use new output name for your bin file:
 
 `OUTPUT = bert_chinese.bin`
 
@@ -32,7 +34,7 @@ resources = \
 <------>$(tmpdir)/charmap.mmap.$(mode).dump \
 </pre>
 
-# Remove normalization
+# Disable normalization
 
 If you don't want to use character normalization such as case folding and accent removal, then you need to remove the charmap.utf8 compilation from options.small file and ldb.conf.small:
 ## options.small
