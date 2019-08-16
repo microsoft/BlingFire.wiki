@@ -231,8 +231,15 @@ Then just diff them with your favorite diff program.
 
 `
 ProcTime = Min({Times No Output}) - Min({Times No Process})
+`
+
+*ProcTime = 1.12 s*
+
+`
 ProcSpeed = DataSize / ProcTime
 `
+
+*ProcSpeed = 3.75 MB/s*
 
 <pre>
 (venv) sergeio@Semi-Structure-Store-Sergei-VM:~/BlingFire/BlingFire/Release$ time -p cat test.txt | python test_bling.py -m bert_chinese.bin -s 1
