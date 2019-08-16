@@ -38,4 +38,20 @@ resources = \
 <------>$(tmpdir)/charmap.mmap.$(mode).dump \
 </pre>
 
-4. If you don't want to use character normalization such as case folding and accent removal, then you need to remove the charmap.utf8 compilation 
+4. If you don't want to use character normalization such as case folding and accent removal, then you need to remove the charmap.utf8 compilation:
+<pre>
+#
+# Compilation options
+#
+
+OUTPUT = bert_chinese_no_normalization.bin
+
+opt_build_wbd = --dict-root=. --full-unicode
+
+opt_pack_wbd_fsa = --alg=triv --type=moore-dfa --remap-iws --use-iwia
+opt_pack_wbd_mmap = --alg=triv --type=mmap
+
+resources = \
+<------>$(tmpdir)/wbd.fsa.$(mode).dump \
+<------>$(tmpdir)/wbd.mmap.$(mode).dump \
+</pre>
