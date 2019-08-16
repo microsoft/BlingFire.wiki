@@ -13,12 +13,14 @@ mkdir bert_chinese
 
 3. Modify options.small to use new output name for your bin file:
 
-`
+`OUTPUT = bert_chinese.bin`
+
+<pre>
 #
 # Compilation options
 #
 
-OUTPUT = **bert_chinese.bin**
+OUTPUT = bert_chinese.bin
 
 USE_CHARMAP = 1
 
@@ -34,6 +36,6 @@ resources = \
 <------>$(tmpdir)/wbd.fsa.$(mode).dump \
 <------>$(tmpdir)/wbd.mmap.$(mode).dump \
 <------>$(tmpdir)/charmap.mmap.$(mode).dump \
-`
+</pre>
 
 4. If you don't want to use character normalization such as case folding and accent removal, then you need to remove the charmap.utf8 compilation 
