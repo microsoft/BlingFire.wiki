@@ -270,6 +270,7 @@ sys 0.88
 -rw-rw-r-- 1 sergeio sergeio 4.2M Jul 12 20:08 test.txt
 </pre>
 
+Since code is written in C++ and does not have Global Interpreter Lock, you can process your text in parallel. The models are thread safe so you don't need to keep a pool of them. In production setting we observed below 1 ms latency per document when used together with parallel for loop (called from C++.)
 
 
 
