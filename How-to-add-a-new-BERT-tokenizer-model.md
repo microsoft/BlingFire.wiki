@@ -184,5 +184,15 @@ heung/WORD he/WORD_ID_9245 ung/WORD_ID_9112 -/WORD -/WORD_ID_118 yeung/WORD y/WO
 
 The format is self explanatory, each WORD is followed by sub-tokens with WORD_ID_NNNN tag, where NNNN is the ids that the API will return.
 
+If the problem that you see is in the main word tokenization then you can comment the subtoken rules and change / recompile the grammar much faster (minutes) until the error is fixed and then uncomment the subtoken logic back and do full final recompile.
+
+<pre>
+...
+_function FnTokWord
+# comment subtoken rules for faster compilation
+# _include bert_chinese/vocab.falex
+_end
+</pre>
+
 
 
