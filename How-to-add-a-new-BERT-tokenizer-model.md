@@ -38,7 +38,8 @@ resources = \
 <------>$(tmpdir)/charmap.mmap.$(mode).dump \
 </pre>
 
-4. If you don't want to use character normalization such as case folding and accent removal, then you need to remove the charmap.utf8 compilation:
+4. If you don't want to use character normalization such as case folding and accent removal, then you need to remove the charmap.utf8 compilation from options.small file and ldb.conf.small:
+## options.small
 <pre>
 #
 # Compilation options
@@ -54,4 +55,17 @@ opt_pack_wbd_mmap = --alg=triv --type=mmap
 resources = \
 <------>$(tmpdir)/wbd.fsa.$(mode).dump \
 <------>$(tmpdir)/wbd.mmap.$(mode).dump \
+</pre>
+
+## ldb.conf.small
+<pre>
+[wbd]
+max-depth 4
+xword 2
+seg 3
+ignore 4
+fsm 1
+multi-map-mode triv-dump
+multi-map 2
+# charmap 3
 </pre>
