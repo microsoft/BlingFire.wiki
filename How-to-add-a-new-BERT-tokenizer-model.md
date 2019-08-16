@@ -195,4 +195,23 @@ _end
 </pre>
 
 
+# Test your model
+
+You can run your model on a large text (should be in UTF-8 encoding) as follows:
+
+`cat test.txt | python test_bling.py -m ldb/bert_chinese.bin > test.bling.chinese.txt`
+
+You can compare the output to original BERT's tokenizer code as follows:
+
+`cat test.txt | python test_bert.py > test.bert.multi_cased.txt`
+
+Please make sure that test_bert.py uses correct vocab.txt file and drop_case setting.
+
+Then just diff them with your favorite diff program.
+
+
+ 
+
+
+
 
