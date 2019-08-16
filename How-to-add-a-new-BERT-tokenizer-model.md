@@ -101,4 +101,51 @@ It is easy to use a script to generate a charmap you need. For BERT casefolded m
 
 After a charmap.utf8 is created you need to make sure options.small and ldb.conf contain options for compilation and resource reference for charmap.utf8 as before (see bert_base_tok directory.)
 
+# Add a New vocab.txt
 
+If you model uses a different vocab.txt file. (Computation of vocab.txt is outside of scope of this tutorial.)  Then you need to convert it into "fa_lex" format. We have a simple helper script for this: `python vocab_to_fa_lex.py` .
+
+Note the script will create a new wbd.tagset.txt file and vocab.falex file. vocab.falex contains all words converted into fa_lex rules, these rules will be applied once a tokenizer finds a full token. Each rule maps a token to a unique tag value which is the same as ID in the original vocab.txt file. This way we marry a tokenizer and a dictionary lookup into one finite-state machine.
+
+<pre>
+ < ^ [\[][U][N][K][\]] > --> WORD_ID_100
+ < ^ [\[][C][L][S][\]] > --> WORD_ID_101
+ < ^ [\[][S][E][P][\]] > --> WORD_ID_102
+ < ^ [\[][M][A][S][K][\]] > --> WORD_ID_103
+ < ^ [<][S][>] > --> WORD_ID_104
+ < ^ [<][T][>] > --> WORD_ID_105
+ < ^ [!] > --> WORD_ID_106
+ < ^ ["] > --> WORD_ID_107
+ < ^ [#] > --> WORD_ID_108
+ < ^ [$] > --> WORD_ID_109
+ < ^ [%] > --> WORD_ID_110
+ < ^ [&] > --> WORD_ID_111
+ < ^ ['] > --> WORD_ID_112
+ < ^ [(] > --> WORD_ID_113
+ < ^ [)] > --> WORD_ID_114
+ < ^ [*] > --> WORD_ID_115
+ < ^ [+] > --> WORD_ID_116
+ < ^ [,] > --> WORD_ID_117
+ < ^ [\-] > --> WORD_ID_118
+ < ^ [.] > --> WORD_ID_119
+ < ^ [/] > --> WORD_ID_120
+ < ^ [0] > --> WORD_ID_121
+ < ^ [1] > --> WORD_ID_122
+ < ^ [2] > --> WORD_ID_123
+ < ^ [3] > --> WORD_ID_124
+ < ^ [4] > --> WORD_ID_125
+ < ^ [5] > --> WORD_ID_126
+ < ^ [6] > --> WORD_ID_127
+ < ^ [7] > --> WORD_ID_128
+ < ^ [8] > --> WORD_ID_129
+ < ^ [9] > --> WORD_ID_130
+ < ^ [:] > --> WORD_ID_131
+ < ^ [;] > --> WORD_ID_132
+ < ^ [<] > --> WORD_ID_133
+ < ^ [=] > --> WORD_ID_134
+ < ^ [>] > --> WORD_ID_135
+ < ^ [?] > --> WORD_ID_136
+ < ^ [@] > --> WORD_ID_137
+ < ^ [\[] > --> WORD_ID_138
+ < ^ [\x5C] > --> WORD_ID_139
+</pre>
