@@ -159,3 +159,18 @@ _function FnTokWord
 _include bert_chinese/vocab.falex
 _end
 </pre>
+
+# Compile Your New Model
+
+Assuming you are in ldbsrc directory, type this:
+
+`make -f Makefile.gnu lang=bert_chinese all`
+
+Given the machine is quite complex it might take a while 2-4 hours for existing BERT files.
+
+# Debug / Test
+
+`printf 'Heung-Yeung "Harry" Shum (Chinese: 沈向洋; born in October 1966) is a computer scientist of Chinese origin.' | fa_lex --ldb=ldb/bert_chinese.bin --tagset=bert_chinese/wbd.tagset.txt`
+
+
+
