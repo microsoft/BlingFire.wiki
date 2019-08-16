@@ -68,7 +68,7 @@ multi-map 2
 
 If you need normalization such as case folding, dropping of accents or something else. You can generate your own charmap.utf8 file. The format of the file is <Source Unicode Point> space <Target Unicode Points>. The <Target Unicode Points> is 0 or more length, usually 1. If there is no entry found for <Source Unicode Point> then it will remain unchanged. If <Target Unicode Points> length is 0 (empty string) then the <Source Unicode Point> will be deleted.
 
-Example:
+## charmap.utf8 example
 <pre>
 # A --> a
 \x0041 \x0061
@@ -107,6 +107,7 @@ If you model uses a different vocab.txt file. (Computation of vocab.txt is outsi
 
 Note the script will create a new wbd.tagset.txt file and vocab.falex file. vocab.falex contains all words converted into fa_lex rules, these rules will be applied once a tokenizer finds a full token. Each rule maps a token to a unique tag value which is the same as ID in the original vocab.txt file. This way we marry a tokenizer and a dictionary lookup into one finite-state machine.
 
+## vocab.falex example
 <pre>
  < ^ [\[][U][N][K][\]] > --> WORD_ID_100
  < ^ [\[][C][L][S][\]] > --> WORD_ID_101
@@ -148,4 +149,13 @@ Note the script will create a new wbd.tagset.txt file and vocab.falex file. voca
  < ^ [@] > --> WORD_ID_137
  < ^ [\[] > --> WORD_ID_138
  < ^ [\x5C] > --> WORD_ID_139
+</pre>
+
+Now you also need to make sure that the new vocab.falex file is included into your main tokenization grammar file wbd.lex.utf8. Note the path for the _include starts at ldbsrc, so after updating the path you should see something like this in your wbd.lex.utf8:
+
+<pre>
+...
+_function FnTokWord
+_include bert_chinese/vocab.falex
+_end
 </pre>
