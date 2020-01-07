@@ -11,6 +11,9 @@
 
 `This will take a few minutes`
 
+Alternatively you can use a VsCode with CMake and C++ development plugins installed. Select Release mode for build and  then your files are going to be in the build folder.
+
+
 ### Make sure the tools are in the path
 
 Now you need to install the tools into the location known in PATH or to set the PATH to see the BlingFire directory with the tools. For the later one run this command from the BlingFire directory:
