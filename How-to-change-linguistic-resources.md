@@ -11,7 +11,7 @@
 
 `This will take a few minutes`
 
-Alternatively you can use a VsCode with CMake and C++ development plugins installed. Select Release mode for build and  then your files are going to be in the build folder.
+Alternatively you can use a Visual Studio Code with CMake, CMake Tools and C/C++ plugins installed. Select Release mode for build and  then your files are going to be in the build folder.
 
 
 ### Make sure the tools are in the path
