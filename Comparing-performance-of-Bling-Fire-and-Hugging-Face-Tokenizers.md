@@ -1,8 +1,6 @@
 # Comparing performance of Bling Fire and Hugging Face Tokenizers
 
-We did a speed comparison of **Hugging Face Tokenizers** and **Bling Fire**. 
-
-Both libraries were used to create numpy arrays of 128 elements each with ids for BERT Base model. The input was a text file in UTF-8 encoding with training data (question, answer pairs) 510 MB in size. The goal of the benchmark to see how much time it takes to process this file on one thread
+We did a speed comparison of **Hugging Face Tokenizers** and **Bling Fire**. Both libraries were used to create numpy arrays of 128 elements each with ids for BERT BASE model. The input was a text file in UTF-8 encoding with training data (question, answer pairs) 510 MB in size. The goal of the benchmark to see how much time it takes to process this file on one thread.
 
 We used this code for Bling Fire:
 
