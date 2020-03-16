@@ -72,14 +72,55 @@ for line in sys.stdin:
             print(padded_ids)
 ```
 
+For completeness we also ran the original code:
+
+```python
+from __future__ import absolute_import
+from __future__ import division
+from __future__ import print_function
+
+import sys
+import tensorflow as tf
+import tokenization
+import numpy as np
+
+class TokenizationTest(tf.test.TestCase):
+
+  def test_full_tokenizer(self):
+
+    tokenizer = tokenization.FullTokenizer(vocab_file="./vocab.multi_cased.txt", do_lower_case=False)
+
+    for line in sys.stdin:
+
+        line = line.strip()
+
+        tokens = tokenizer.tokenize(line)
+        ids = tokenizer.convert_tokens_to_ids(tokens)
+        padded_ids = [0]*128
+        for i in range(min(128, len(ids))):
+            padded_ids[i] = ids[i]
+
+        # no output
+        # print(line)
+        # print(np.array(padded_ids))
+
+    self.assertAllEqual([1], [1])
+
+
+if __name__ == "__main__":
+  tf.test.main()
+
+```
+
 We ran each program 3 times and picked the fastest time out of three. The exact command line parameters and output see below:
 ![Bling Fire vs Hugging Face Tokenizers](/microsoft/BlingFire/blob/master/doc/perf_huggingface_vs_bling.jpg?raw=true)
 
 ## Results
 
 The simple math with numbers above gives us:
-* **Bling Fire: 15 MB/s**
+* Bling Fire: **15 MB/s**
 * Hugging Face Tokenizers: 3.3 MB/s
+* Original BERT implementation: 0.4 MB/s
 
 P.S. 
 We did not observe claimed 50 MB/s speed from Hugging Face tokenizers, it is either they used multiple threads or we did not measure it correctly. If that is the case please open an issue and we will measure again, but in the meantime, if you need low latency use Bling Fire!
