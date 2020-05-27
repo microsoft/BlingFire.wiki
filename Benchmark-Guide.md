@@ -39,3 +39,14 @@ Go to the ** /scripts ** folder, you should see **benchmark.py**. Run it with de
 |-o|Output result. No output if this arg is not specified|`Python3 benchmark.py -o`|
 |-s|Sepcify the type of data set. By default is plain text. Options:<br> - marco <br> - plaintext <br> - englishgigawords|`Python benchmark.py -s englishgigawords`|
 |-w|Warm up until. Set the size of warm up set. Default is 100. Use this together with '-n'. Example '-n 1000 -w 100' then the reported result will be processing time of 900 passages|`Python benchmark.py -n 1100 -w 100`|
+
+
+## Summary
+
+Comparing Bling Fire with other popular NLP libraries, Bling Fire shows **10X faster** speed in tokenization task
+
+| System   | Avg Run Time (Second Per 10,000 Passages) |
+|------------|---------------------------------------|
+| Bling Fire | 0.823                                 |
+| SpaCy      | 8.653                                 |
+| NLTK       | 17.821                                |
