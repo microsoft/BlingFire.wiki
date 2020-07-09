@@ -113,7 +113,7 @@ R@1	0.975
 -rw-rw-r-- 1 sergei sergei 6.8M Jun  4 09:56 langdetect100k.bin
 ```
 
-We got Precision @1 of **97.5%**, which is **+1.5 points gain** over the word-only baseline. Also the unquantized model (not reduced model) is only 6.8M (vs 281MB of baseline) this is because our new model only has up to 100K entries in the embedding table compared to ~33M with baseline.
+We got Precision @1 of **97.5%**, which is **+1.5 points gain** over the word-only baseline. Also the unquantized model (not reduced model) is only 6.8M (vs 281MB of baseline) this is because our new model only has up to 100K entries in the embedding table compared to ~3.3M with baseline.
 
 It does not make sense to enable character ngram features since we already have ids, however it does make sense to use word bigrams. Also if we use word bigrams perhaps it make sense to add more dimensions and increase the number of epochs from default 5 to 10. 
 
