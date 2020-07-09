@@ -13,6 +13,10 @@ Let's first train a model based only on tokens:
   8389309 total
 
 ~/fastext$ fasttext supervised -input train.txt -output langdetect -dim 16
+Read 68M words
+Number of words:  3336283
+Number of labels: 365
+Progress: 100.0% words/sec/thread:   41674 lr:  0.000000 avg.loss:  0.124791 ETA:   0h 0m 0s
 
 ~/fastext$ fasttext test langdetect.bin valid.txt
 N	10000
