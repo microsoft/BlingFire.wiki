@@ -1,5 +1,7 @@
 In this small tutorial we illustrate the importance of good tokenization model for multi-lingual texts.
 
+## Language Detection Baseline
+
 First thing first lets follow the steps [here](https://fasttext.cc/blog/2017/10/02/blog-post.html) install FastText, download training data, create valid.txt , train.txt and train our baseline model.
 
 ```
@@ -37,6 +39,57 @@ Model size is like this:
 -rw-rw-r-- 1 sergei sergei 281M Jul  7 17:51 langdetect.bin
 ```
 
+## Language Detection with Bling Fire
+
 Now let's add Bling Fire into the mix. Instead of training models from raw tokens, we will tokenize text with laser100k.bin model and use only IDs from Bling Fire for FastText training. The laser100k.bin is a Unigram LM tokenization model with 100K tokens learned from balanced by language plain text corpus. See https://github.com/microsoft/BlingFire/tree/master/ldbsrc/laser100k for details.
 
+Let's use this Python script (convert_td2id.py):
+
+```python
+import sys
+import argparse
+from blingfire import *
+
+parser = argparse.ArgumentParser()
+parser.add_argument("-m", "--model", default="./laser100k.bin", help="bin file with compiled tokenization model")
+args = parser.parse_args()
+
+h = load_model(args.model)
+
+for line in sys.stdin:
+
+    line = line.strip()
+    idx = line.find(" ")
+
+    if idx == -1:
+        continue
+
+    label = line[0 : idx]
+
+    text = line[idx + 1 :]
+    ids = text_to_ids(h, text, 1024, 0, True)
+    ids_str = ' '.join([str(id) for id in ids])
+    
+    print(label + " " + ids_str)
+
+```
+
+and convert train.txt and valid.txt to id format:
+
+```
+~/fastext$ python convert_td2id.py -m laser100k.bin < valid.txt > valid.100k.txt
+~/fastext$ python convert_td2id.py -m laser100k.bin < train.txt > train.100k.txt
+
+~/fastext$ head --lines=10 valid.100k.txt
+__label__mkd 36944 165 2177 91909 104 37457 3
+__label__fra 5558 13 5 16656 2191 3
+__label__eng 3264 17 119 344 3623 258 3357 14277 5957 6 152 67534 4 31382 1145
+__label__deu 58875 5562 4225 97 1019 119 7586 6297 4 22048 9 5562 3387 6470 492 3399 3 3434 12985 8405 5562 4225 29163 114 3
+__label__eng 1872 7934 5 23953 5 100 1171 67 39141 6 11018 36843 390 5728 183 111 4424 3
+__label__rus 564 46327 1473 39919 63 24278 3067 1462 2068 85487 137 3
+__label__hun 3518 264 3199 2232 7 2740 1145
+__label__eng 9162 17 6 2218 30 67 1458 310 7162 258 3357 2599 65258 3
+__label__epo 727 3987 531 8102 1668 2134 3
+__label__spa 5 57900 16155 23 44 722 495 93 1145
+```
 
