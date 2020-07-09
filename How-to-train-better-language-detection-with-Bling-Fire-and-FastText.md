@@ -4,6 +4,8 @@ In this small tutorial we illustrate the importance of good tokenization model f
 
 First thing first lets follow the steps [here](https://fasttext.cc/blog/2017/10/02/blog-post.html) install FastText, download training data, create valid.txt , train.txt and train our baseline model.
 
+Let's first train a model based only on tokens:
+
 ```
 ~/fastext$ wc -l train.txt valid.txt 
   8379309 train.txt
@@ -92,4 +94,24 @@ __label__eng 9162 17 6 2218 30 67 1458 310 7162 258 3357 2599 65258 3
 __label__epo 727 3987 531 8102 1668 2134 3
 __label__spa 5 57900 16155 23 44 722 495 93 1145
 ```
+
+Let's do the same and train a model just based on tokens first:
+```
+(base) sergei@chenbro:~/BlingFire2/language_detection/fastext$ wc -l train.100k.txt valid.100k.txt 
+  8379309 train.100k.txt
+    10000 valid.100k.txt
+  8389309 total
+
+~/fastext$ fasttext supervised -input train.100k.txt -output langdetect100k -dim 16
+
+~/fastext$ fasttext test langdetect100k.bin valid.100k.txt
+N	10000
+P@1	0.975
+R@1	0.975
+
+~/fastext$ ls -lh langdetect100k.bin
+-rw-rw-r-- 1 sergei sergei 6.8M Jun  4 09:56 langdetect100k.bin
+```
+
+We got Precision @1 of 97.5%, which is +1.5 points over the baseline.
 
