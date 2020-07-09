@@ -113,5 +113,5 @@ R@1	0.975
 -rw-rw-r-- 1 sergei sergei 6.8M Jun  4 09:56 langdetect100k.bin
 ```
 
-We got Precision @1 of 97.5%, which is **+1.5 points gain** over the baseline.
+We got Precision @1 of 97.5%, which is **+1.5 points gain** over the baseline. Also the unquantized model (not reduced model) is only 6.8M (vs 281MB of baseline) this is because our new model only has up to 100K entries in the embedding table compared to ~33M with baseline.
 
