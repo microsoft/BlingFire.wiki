@@ -24,7 +24,7 @@ P@1	0.96
 R@1	0.96
 
 ```
-We got 96% Precision @1 (top most predicted class is 96% times correct). 
+The training data contains 68M words of which 3.3M are unique. We got 96% Precision @1 (top most predicted class is 96% times correct) using just word-based model. 
 
 As suggested in the tutorial let's enable character ngrams and train again.
 
