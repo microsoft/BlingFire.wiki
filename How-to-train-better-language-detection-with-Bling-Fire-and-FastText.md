@@ -43,7 +43,7 @@ Model size is like this:
 
 ## Language Detection with Bling Fire
 
-Now let's add Bling Fire into the mix. Instead of training models from raw tokens, we will tokenize text with laser100k.bin model and use only IDs from Bling Fire for FastText training. The laser100k.bin is a Unigram LM tokenization model with 100K tokens learned from balanced by language plain text corpus. See https://github.com/microsoft/BlingFire/tree/master/ldbsrc/laser100k for details.
+Now let's add Bling Fire into the mix. Instead of training models from raw tokens, we will tokenize text with [laser100k](https://github.com/microsoft/BlingFire/tree/master/ldbsrc/laser100k) model and use only IDs from Bling Fire for FastText training. The laser100k.bin is a Unigram LM tokenization model with 100K tokens learned from balanced by language plain text corpus.
 
 Let's use this Python script (convert_td2id.py):
 
@@ -145,3 +145,8 @@ P@1	0.99
 R@1	0.99
 ```
 Wow the auto-tuned model got to Precision @1 of **99.0%** (**+0.5 pt over best baseline**), however it is way too big to be practical.
+
+
+## Conclusion
+
+We have shown the benefits of using multi-lingual tokenization models like [laser100k](https://github.com/microsoft/BlingFire/tree/master/ldbsrc/laser100k) for multi-lingual text classification. Main advantage of this model is small number of tokens and ability to preserve important units of language for each language, hence better accuracy and smaller model size.
