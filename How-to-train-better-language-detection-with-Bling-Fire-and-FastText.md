@@ -113,5 +113,5 @@ R@1	0.975
 -rw-rw-r-- 1 sergei sergei 6.8M Jun  4 09:56 langdetect100k.bin
 ```
 
-We got Precision @1 of 97.5%, which is +1.5 points over the baseline.
+We got Precision @1 of 97.5%, which is **+1.5 points gain** over the baseline.
 
