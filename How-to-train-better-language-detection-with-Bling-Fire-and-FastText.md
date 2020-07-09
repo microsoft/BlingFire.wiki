@@ -16,8 +16,9 @@ P@1	0.96
 R@1	0.96
 
 ```
+We got 96% Precision @1 (top most predicted class is 96% times correct). 
 
-We got 96% Precision @1 (top predicted class is 96% times correct). As suggested in the tutorial let's enable character ngrams and train again.
+As suggested in the tutorial let's enable character ngrams and train again.
 
 ```
 ~/fastext$ fasttext supervised -input train.txt -output langdetect24cgr -dim 16 -minn 2 -maxn 4
@@ -27,3 +28,13 @@ N	10000
 P@1	0.985
 R@1	0.985
 ```
+We got 98.5% Precision @1. 
+
+Model size is like this:
+```
+~/fastext$ ls -lh langdetect.bin langdetect24cgr.bin 
+-rw-rw-r-- 1 sergei sergei **403M **Jul  7 18:20 langdetect24cgr.bin
+-rw-rw-r-- 1 sergei sergei **281M** Jul  7 17:51 langdetect.bin
+```
+
+
