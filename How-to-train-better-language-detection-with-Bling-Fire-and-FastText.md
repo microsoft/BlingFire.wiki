@@ -32,7 +32,7 @@ N	10000
 P@1	0.985
 R@1	0.985
 ```
-We got 98.5% Precision @1. 
+We got 98.5% Precision @1. I also tried to add word bigrams, but results were identical, maybe fasttext does not support both character and word ngrams.
 
 Model size is like this:
 ```
@@ -115,3 +115,22 @@ R@1	0.975
 
 We got Precision @1 of 97.5%, which is **+1.5 points gain** over the baseline. Also the unquantized model (not reduced model) is only 6.8M (vs 281MB of baseline) this is because our new model only has up to 100K entries in the embedding table compared to ~33M with baseline.
 
+I does not make sense to enable character ngram features since we already have ids, however it does make sense to use word bigrams. Also if we use word bigrams perhaps it make sense to add more dimensions and increase the number of epochs from default 5 to 10.
+
+```
+~/fastext$ fasttext supervised -dim 32 -wordNgrams 2 -epoch 10 -input train.100k.txt -output langdetect100k2g_32
+Read 118M words
+Number of words:  88683
+Number of labels: 365
+Progress: 100.0% words/sec/thread:   55107 lr:  0.000000 avg.loss:  0.042347 ETA:   0h 0m 0s
+
+~/fastext$ fasttext test langdetect100k2g_32.bin valid.100k.txt
+N	10000
+P@1	0.989
+R@1	0.989
+
+~/fastext$ ls -lh langdetect100k2g_32.bin
+-rw-rw-r-- 1 sergei sergei 257M Jul  8 14:50 langdetect100k2g_32.bin
+```
+
+As you can see 
