@@ -33,8 +33,10 @@ We got 98.5% Precision @1.
 Model size is like this:
 ```
 ~/fastext$ ls -lh langdetect.bin langdetect24cgr.bin 
--rw-rw-r-- 1 sergei sergei **403M **Jul  7 18:20 langdetect24cgr.bin
--rw-rw-r-- 1 sergei sergei **281M** Jul  7 17:51 langdetect.bin
+-rw-rw-r-- 1 sergei sergei 403M Jul  7 18:20 langdetect24cgr.bin
+-rw-rw-r-- 1 sergei sergei 281M Jul  7 17:51 langdetect.bin
 ```
+
+Now let's add Bling Fire into the mix. Instead of training models from raw tokens, we will tokenize text with laser100k.bin model and use only IDs from Bling Fire for FastText training. The laser100k.bin is a Unigram LM tokenization model with 100K tokens learned from balanced by language plain text corpus. See https://github.com/microsoft/BlingFire/tree/master/ldbsrc/laser100k for details.
 
 
