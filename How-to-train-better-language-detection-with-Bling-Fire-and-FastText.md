@@ -113,9 +113,9 @@ R@1	0.975
 -rw-rw-r-- 1 sergei sergei 6.8M Jun  4 09:56 langdetect100k.bin
 ```
 
-We got Precision @1 of 97.5%, which is **+1.5 points gain** over the baseline. Also the unquantized model (not reduced model) is only 6.8M (vs 281MB of baseline) this is because our new model only has up to 100K entries in the embedding table compared to ~33M with baseline.
+We got Precision @1 of **97.5%**, which is **+1.5 points gain** over the word-only baseline. Also the unquantized model (not reduced model) is only 6.8M (vs 281MB of baseline) this is because our new model only has up to 100K entries in the embedding table compared to ~33M with baseline.
 
-I does not make sense to enable character ngram features since we already have ids, however it does make sense to use word bigrams. Also if we use word bigrams perhaps it make sense to add more dimensions and increase the number of epochs from default 5 to 10.
+It does not make sense to enable character ngram features since we already have ids, however it does make sense to use word bigrams. Also if we use word bigrams perhaps it make sense to add more dimensions and increase the number of epochs from default 5 to 10. 
 
 ```
 ~/fastext$ fasttext supervised -dim 32 -wordNgrams 2 -epoch 10 -input train.100k.txt -output langdetect100k2g_32
@@ -133,4 +133,15 @@ R@1	0.989
 -rw-rw-r-- 1 sergei sergei 257M Jul  8 14:50 langdetect100k2g_32.bin
 ```
 
-As you can see we got Precision@1 of 98.9% , so we have improved by +0.4 pt the best baseline number and the model is twice as small.
+As you can see we got Precision@1 of **98.9%** , so we have **improved by +0.4 pt the best baseline** number and the model is twice as small.
+
+Ok, let's get crazy and try the hyper parameter search features in fasttext:
+```
+~/fastext$ fasttext supervised -input train.100k.txt -output langdetect100kauto -autotune-validation valid.100k.txt -autotune-duration 4200 
+
+~/fastext$ fasttext test langdetect100kauto.bin valid.100k.txt
+N	10000
+P@1	0.99
+R@1	0.99
+```
+Wow the auto-tuned model got to Precision @1 of **99.0%** (**+0.5 pt over best baseline**), however it is way too big to be practical.
