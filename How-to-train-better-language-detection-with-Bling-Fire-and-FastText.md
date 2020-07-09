@@ -101,7 +101,7 @@ __label__spa 5 57900 16155 23 44 722 495 93 1145
 
 Let's do the same and train a model just based on tokens first:
 ```
-(base) sergei@chenbro:~/BlingFire2/language_detection/fastext$ wc -l train.100k.txt valid.100k.txt 
+~/fastext$ wc -l train.100k.txt valid.100k.txt 
   8379309 train.100k.txt
     10000 valid.100k.txt
   8389309 total
@@ -121,9 +121,11 @@ R@1	0.975
 -rw-rw-r-- 1 sergei sergei 6.8M Jun  4 09:56 langdetect100k.bin
 ```
 
-We got Precision @1 of **97.5%**, which is **+1.5 points gain** over the word-only baseline. Also the unquantized model (not reduced model) is only 6.8M (vs 281MB of baseline) this is because our new model only has up to 100K entries in the embedding table compared to ~3.3M with baseline.
+Now the same training data contains 118M words of which only 88K are unique, so almost 40x less different words with 1.7 times more tokens. With this tokenization we are getting Precision @1 of **97.5%**, which is **+1.5 points gain** over the word-only baseline. The size of the model is significantly less and is only 6.8M (vs 281MB of baseline). 
 
-It does not make sense to enable character ngram features since we already have ids, however it does make sense to use word bigrams. Also if we use word bigrams perhaps it make sense to add more dimensions and increase the number of epochs from default 5 to 10. 
+Also it is interesting to notice that we did not train the laser100k model on the language detection training data, it was trained on Wiki Matrix data, but 88K / 100K available ids are used. This tells us that the model learned only most common language properties which transfer between different tasks as long as the language is the same.
+
+For training a better model, it does not make sense to enable character ngram features since we have ids, however it does make sense to use token bigrams. Also if we use token bigrams perhaps it make sense to add more dimensions and increase the number of epochs from default 5 to 10. 
 
 ```
 ~/fastext$ fasttext supervised -dim 32 -wordNgrams 2 -epoch 10 -input train.100k.txt -output langdetect100k2g_32
