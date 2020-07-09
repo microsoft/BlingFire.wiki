@@ -133,4 +133,4 @@ R@1	0.989
 -rw-rw-r-- 1 sergei sergei 257M Jul  8 14:50 langdetect100k2g_32.bin
 ```
 
-As you can see 
+As you can see we got Precision@1 of 98.9% , so we have improved by +0.4 pt the best baseline number and the model is twice as small.
