@@ -144,7 +144,7 @@ N	10000
 P@1	0.99
 R@1	0.99
 ```
-Wow the auto-tuned model got to Precision @1 of **99.0%** (**+0.5 pt over best baseline**), however it is way too big to be practical.
+Wow! the auto-tuned model got to Precision @1 of **99.0%** (**+0.5 pt over best baseline**), however it is way too big to be practical.
 
 
 ## Conclusion
