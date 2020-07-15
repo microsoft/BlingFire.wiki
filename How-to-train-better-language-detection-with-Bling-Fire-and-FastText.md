@@ -1,4 +1,4 @@
-In this small tutorial we illustrate the importance of good tokenization model for multi-lingual texts.
+In this small tutorial we illustrate the importance of good tokenization for multi-lingual text classification. First we will train a baseline model based on regular tokens, then we will break the same text with multilingual tokenization model, train the same model again and compare the accuracy.
 
 ## Language Detection Baseline
 
@@ -38,7 +38,7 @@ R@1	0.985
 ```
 We got 98.5% Precision @1. I also tried to add word bigrams, but results were identical, maybe fasttext does not support both character and word ngrams.
 
-Model size is like this:
+Two baseline model sizes are like this:
 ```
 ~/fastext$ ls -lh langdetect.bin langdetect24cgr.bin 
 -rw-rw-r-- 1 sergei sergei 403M Jul  7 18:20 langdetect24cgr.bin
