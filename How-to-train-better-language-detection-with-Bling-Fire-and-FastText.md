@@ -2,7 +2,7 @@ In this small tutorial we illustrate the importance of good tokenization for mul
 
 ## Language Detection Baseline
 
-First thing first lets follow the steps [here](https://fasttext.cc/blog/2017/10/02/blog-post.html) install FastText, download training data, create valid.txt , train.txt and train our baseline model.
+First thing first lets follow the steps <a href="https://fasttext.cc/blog/2017/10/02/blog-post.html" target="_blank">here</a> install FastText, download training data, create valid.txt , train.txt and train our baseline model.
 
 Let's first train a model based only on tokens:
 
